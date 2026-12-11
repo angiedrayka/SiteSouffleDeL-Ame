@@ -1,0 +1,267 @@
+=====================================================================
+  CONFIGURATION A FAIRE - Site "Souffle de l'Ame" (version pro)
+  Mettre le site en ligne de A à Z : GitHub, domaine OVH, Google, Bing
+=====================================================================
+
+Le site à publier = le contenu du dossier "SITE-A-PUBLIER" (déjà nettoyé et prêt :
+on l'envoie tel quel sur GitHub). Sa copie de secours : sauvegardes\version-pro-validee
+(et le zip du même nom).
+Tout le reste (original\, _assets\, archives\, sauvegardes\, affaire à la reprise\)
+reste sur votre PC : ne JAMAIS l'envoyer. Ouvrir VS Code ET le terminal DANS
+SITE-A-PUBLIER (et pas dans "Site Angie") avant de lancer les commandes git.
+SITE-A-PUBLIER contient un fichier .gitignore qui bloque déjà les dossiers
+sauvegardes, archives, original, _assets et les fichiers zip.
+
+Les étapes sont dans l'ordre. Cochez au fur et à mesure.
+Les écrans des sites (GitHub, OVH, Google, Bing) changent parfois de
+présentation : les noms de menus peuvent légèrement varier.
+
+
+---------------------------------------------------------------------
+ETAPE 0 - AVANT TOUT : CE QU'IL FAUT VALIDER AVEC ANGIE
+---------------------------------------------------------------------
+[ ] Les textes écrits par nous (section "Votre venue", guides, bandeau de
+    confiance, FAQ) : lui faire relire et corriger.
+[ ] Les avis : seul l'avis de Jordan P. est présent. Ne mettre que de vrais
+    avis, avec l'accord des personnes.
+[ ] Le numéro WhatsApp (06 24 31 51 87) : confirmer qu'il est bien actif sur
+    WhatsApp.
+[ ] Les actualités actuelles sont un MODELE vierge : à remplacer par les vraies.
+[ ] L'adresse, les tarifs et l'offre de lancement (80 € au lieu de 95 €) sont
+    à jour.
+
+
+---------------------------------------------------------------------
+ETAPE 1 - ACHETER LE NOM DE DOMAINE (OVH)
+---------------------------------------------------------------------
+1. Aller sur ovhcloud.com > Noms de domaine.
+2. Chercher un nom, par exemple souffledelame.fr (ou .com).
+   Un .fr est idéal pour le référencement local en France.
+3. Acheter le domaine (environ 7 à 10 € par an). Un seul domaine suffit,
+   pas besoin d'hébergement OVH : le site sera chez GitHub, gratuitement.
+4. Noter le nom exact choisi : il servira à l'étape 3.
+
+
+---------------------------------------------------------------------
+ETAPE 2 - CREER LE COMPTE GITHUB ET LE DEPOT (avec le bon compte)
+---------------------------------------------------------------------
+Si vous changez de compte GitHub ou d'ordinateur :
+- Dans VS Code : icône du compte (en bas à gauche) > Se déconnecter,
+  puis se reconnecter avec le bon compte.
+- Si l'envoi est refusé : Windows > "Gestionnaire d'identification" >
+  Informations d'identification Windows > supprimer les entrées "github.com".
+- Sur l'autre PC : dézipper version-pro-validee.zip (ou copier SITE-A-PUBLIER), ouvrir le
+  dossier dans VS Code.
+
+1. Sur github.com : New repository.
+   - Nom : par exemple souffle-de-lame
+   - Public (obligatoire pour GitHub Pages gratuit)
+   - Ne rien cocher (ni README, ni .gitignore, ni licence).
+2. Les fichiers doivent être à la RACINE du dépôt : index.html doit se voir
+   directement, pas dans un sous-dossier.
+
+
+---------------------------------------------------------------------
+ETAPE 3 - REMPLACER LE NOM DE DOMAINE DANS LE SITE (A FAIRE AVANT L'ENVOI)
+---------------------------------------------------------------------
+Le site contient un nom provisoire : https://www.VOTRE-DOMAINE.fr
+Il est présent dans les pages .html, sitemap.xml, robots.txt, llms.txt,
+manifest, et le fichier CNAME.
+1. VS Code > Ctrl+Maj+H (remplacer dans les fichiers).
+2. Rechercher :  https://www.VOTRE-DOMAINE.fr
+   Remplacer par :  https://www.souffledelame.fr   (votre vrai domaine)
+   Remplacer partout.
+3. Rechercher ensuite :  VOTRE-DOMAINE.fr  (le même sans https://)
+   Remplacer par votre vrai domaine (touche pour le fichier CNAME).
+4. Le fichier CNAME doit contenir UNIQUEMENT :  www.souffledelame.fr
+   (sans https://, sans espace, une seule ligne).
+5. Vérifier qu'il ne reste plus "VOTRE-DOMAINE" (Ctrl+Maj+F pour chercher).
+(Ou demander à Claude de le faire en une ligne.)
+
+Note : plus aucun formulaire dans le site (il n'y a donc plus rien à
+configurer pour Formspree). Le contact se fait par téléphone, WhatsApp,
+e-mail (ouvre Gmail) et Cal.com.
+
+
+---------------------------------------------------------------------
+ETAPE 4 - ENVOYER LE SITE SUR GITHUB
+---------------------------------------------------------------------
+Méthode simple sans ligne de commande :
+1. Sur la page du dépôt vide : "uploading an existing file".
+2. Glisser TOUT le contenu du dossier du site (pas le dossier lui-même),
+   y compris les fichiers cachés .nojekyll et .pages.yml.
+   Attention : l'envoi par navigateur est limité à 100 fichiers par envoi.
+   Le site en fait environ 110 : faire 2 envois (assets\ d'abord), ou utiliser
+   la méthode ci-dessous.
+
+Méthode par commandes (recommandée), dans un terminal ouvert DANS le dossier
+du site :
+   git init
+   git add .
+   git commit -m "Premier site"
+   git branch -M main
+   git remote add origin https://github.com/NOM-DU-COMPTE/souffle-de-lame.git
+   git push -u origin main
+
+Vérifier ensuite sur github.com que index.html, assets, data, CNAME,
+.nojekyll et .pages.yml apparaissent bien à la racine.
+
+
+---------------------------------------------------------------------
+ETAPE 5 - ACTIVER GITHUB PAGES
+---------------------------------------------------------------------
+1. Dépôt GitHub > Settings > Pages.
+2. Source : "Deploy from a branch".
+3. Branch : main, dossier : / (root). Save.
+4. Attendre 1 à 2 minutes. Le site répond d'abord sur
+   https://NOM-DU-COMPTE.github.io/souffle-de-lame/
+   (avant le domaine, quelques liens absolus peuvent ne pas marcher : c'est
+   normal, ils pointent vers le futur domaine).
+
+
+---------------------------------------------------------------------
+ETAPE 6 - BRANCHER LE DOMAINE OVH SUR GITHUB PAGES
+---------------------------------------------------------------------
+Dans OVH > Noms de domaine > votre domaine > Zone DNS :
+1. Supprimer les anciens enregistrements A / AAAA / CNAME "www" mis par OVH
+   par défaut (ils pointent vers une page d'attente OVH et gênent).
+2. Ajouter 4 enregistrements de type A (champ sous-domaine vide) :
+       185.199.108.153
+       185.199.109.153
+       185.199.110.153
+       185.199.111.153
+3. Ajouter 1 enregistrement CNAME :
+       sous-domaine : www
+       cible : NOM-DU-COMPTE.github.io.      (avec le point final)
+4. Dans GitHub > Settings > Pages > Custom domain :
+       www.souffledelame.fr   > Save
+5. Attendre la validation du DNS (quelques minutes jusqu'à 24 h).
+6. Quand GitHub l'autorise, cocher "Enforce HTTPS".
+7. Vérifier : https://www.souffledelame.fr s'affiche, et
+   https://souffledelame.fr redirige vers la version www.
+
+
+---------------------------------------------------------------------
+ETAPE 7 - DONNER LES ACCES A ANGIE ET FAIRE LES ACTUALITES (Pages CMS)
+---------------------------------------------------------------------
+Angie n'a pas besoin de toucher au code : les actualités se modifient dans un
+formulaire. Le fichier .pages.yml (à la racine du dépôt) est déjà prêt.
+
+Une seule fois :
+1. Angie crée un compte GitHub gratuit.
+2. Sur le dépôt : Settings > Collaborators > Add people > son compte GitHub.
+   Elle accepte l'invitation reçue par e-mail.
+3. Aller sur pagescms.org, se connecter avec GitHub, autoriser l'accès au
+   dépôt, ouvrir le dépôt du site.
+
+À chaque actualité (Angie) :
+1. pagescms.org > se connecter > le site > "Actualités".
+2. Ajouter une entrée : titre, date (AAAA-MM-JJ, par exemple 2026-12-11),
+   description, photo, lien facultatif.
+3. Enregistrer. Le site se met à jour tout seul en 1 à 2 minutes.
+
+Règles :
+- Le carrousel affiche les 5 actualités les plus récentes, la plus récente
+  d'abord, avec une flèche pour voir les précédentes.
+- Photos : 900 à 1200 px de large, moins de 300 Ko (squoosh.app pour réduire).
+- Si Pages CMS ne fonctionne pas comme prévu (le service peut évoluer, je n'ai
+  pas pu le tester), plan B : sur github.com, ouvrir data/actualites.json,
+  cliquer sur le crayon, modifier, puis "Commit changes".
+- Plan C : Angie envoie photo et texte à Jordan, qui publie.
+
+
+---------------------------------------------------------------------
+ETAPE 8 - GOOGLE SEARCH CONSOLE
+---------------------------------------------------------------------
+1. Aller sur search.google.com/search-console > Ajouter une propriété >
+   type "Domaine" > saisir souffledelame.fr
+2. Google donne un enregistrement TXT : l'ajouter dans la zone DNS OVH
+   (type TXT, sous-domaine vide, valeur copiée telle quelle). Cliquer sur
+   "Valider" (peut prendre quelques minutes).
+3. Menu "Sitemaps" : saisir  sitemap.xml  > Envoyer.
+4. Menu "Inspection d'URL" : coller l'adresse de l'accueil >
+   "Demander une indexation". Refaire pour les pages de services et les
+   guides (une dizaine de pages importantes suffit).
+5. Revenir une semaine plus tard : menu "Pages" (indexation).
+
+
+---------------------------------------------------------------------
+ETAPE 9 - BING WEBMASTER TOOLS
+---------------------------------------------------------------------
+1. Aller sur bing.com/webmasters et se connecter.
+2. Le plus simple : "Importer depuis Google Search Console" (reprend le site
+   et le sitemap).
+3. Sinon : ajouter le site, valider (TXT dans le DNS ou balise), puis envoyer
+   sitemap.xml.
+4. Ne pas sauter cette étape : Bing alimente aussi des assistants (ChatGPT
+   Search, Copilot, etc.).
+5. Le site fournit déjà robots.txt, sitemap.xml et llms.txt pour les moteurs
+   et les assistants IA.
+
+
+---------------------------------------------------------------------
+ETAPE 10 - GOOGLE BUSINESS PROFILE (LE PLUS IMPORTANT POUR LE LOCAL)
+---------------------------------------------------------------------
+1. Créer la fiche sur business.google.com :
+   - Nom : Souffle de l'Âme
+   - Adresse : Château de Valbois, 6 allée de l'Orangerie, L'Étrat
+   - Catégorie principale : centre de bien-être ou massage (selon l'activité)
+   - Site web : le nouveau domaine
+   - Téléphone : 06 24 31 51 87
+2. Valider la fiche (courrier ou appel selon ce que Google propose).
+3. Ajouter : prestations, tarifs, photos, horaires, zone de service (villes).
+4. Demander des avis aux personnes satisfaites (lien direct dans la fiche).
+5. Faire pareil sur Bing Places (bingplaces.com, import depuis Google possible).
+
+
+---------------------------------------------------------------------
+ETAPE 11 - COHERENCE EN LIGNE (REFERENCEMENT LOCAL)
+---------------------------------------------------------------------
+- Même nom, même adresse, même téléphone partout : site, Instagram, Google,
+  annuaires.
+- Mettre le lien du nouveau site dans la bio Instagram (asso.souffle.delame)
+  et sur toute communication.
+- S'inscrire dans quelques annuaires bien-être / locaux (Pages Jaunes,
+  annuaires de thérapeutes).
+- Rapprocher le site de partenaires : Château de Valbois, lieux du coin.
+- Rediriger l'ancien site Webflow ou le supprimer une fois le nouveau en
+  ligne, pour éviter deux sites identiques (contenu dupliqué).
+
+
+---------------------------------------------------------------------
+ETAPE 12 - TESTS FINAUX (à faire sur téléphone ET ordinateur)
+---------------------------------------------------------------------
+[ ] Le site s'ouvre en https, sans avertissement.
+[ ] Le carrousel d'actualités défile avec les flèches.
+[ ] La section Prix : les photos et le triangle s'affichent correctement.
+[ ] Les boutons Appeler / WhatsApp / E-mail / Rendez-vous marchent.
+[ ] Le bouton "Nous contacter" des pages de prestation ouvre Gmail.
+[ ] Aucun badge Webflow en bas à droite.
+[ ] robots.txt, sitemap.xml et llms.txt s'ouvrent dans le navigateur :
+    https://www.souffledelame.fr/robots.txt  (idem sitemap.xml, llms.txt)
+[ ] Test de vitesse : pagespeed.web.dev
+[ ] Test mobile : search.google.com/test/mobile-friendly
+
+
+---------------------------------------------------------------------
+ETAPE 13 - SUIVI (1 A 3 MOIS)
+---------------------------------------------------------------------
+- Search Console : regarder les requêtes sur lesquelles le site apparaît,
+  ajuster les textes.
+- Publier régulièrement : actualités, et de nouvelles pages (par exemple
+  "Qu'est-ce que le Lomi Lomi ?", "Comment se passe une lecture intuitive ?").
+- Mettre à jour la date (lastmod) dans sitemap.xml quand des pages changent.
+- Délai normal avant les résultats pour un site neuf : quelques semaines.
+
+
+---------------------------------------------------------------------
+SECURITE ET BONNES PRATIQUES
+---------------------------------------------------------------------
+- Le dépôt est PUBLIC : n'y mettre aucun mot de passe, aucune clé, aucun
+  document privé.
+- Activer la double authentification (2FA) sur les comptes GitHub et OVH.
+- Garder une sauvegarde : le zip sauvegardes\version-pro-validee.zip.
+  (Il date d'avant le nettoyage final : la version à jour est SITE-A-PUBLIER.)
+- Noter les identifiants (OVH, GitHub, Google) dans un gestionnaire de mots de
+  passe, et en donner l'accès à Angie, propriétaire de l'association.
+- Renouvellement du domaine OVH : activer le renouvellement automatique.

@@ -1,0 +1,13 @@
+{
+  "actualites": [
+    {
+      "titre": "Titre de l'actualité",
+      "date": "2026-12-11",
+      "texte": "Écrivez ici la description de l'actualité : de quoi s'agit-il, quand, où, à quel tarif.",
+      "image": "assets/actus/actualite-modele.webp",
+      "alt": "Photo de l'actualité",
+      "lien": "",
+      "lien_texte": ""
+    }
+  ]
+}

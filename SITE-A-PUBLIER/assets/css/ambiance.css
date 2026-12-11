@@ -1,0 +1,57 @@
+
+/* ===== Version améliorée : même DA, plus de fluidité ===== */
+html{scroll-behavior:smooth}
+#About,#Services,#Price,#Contacts,#Avis,#Zone,#FAQ{scroll-margin-top:84px}
+::selection{background:var(--brand-primary);color:#fff}
+:focus-visible{outline:2px solid var(--brand-primary);outline-offset:3px}
+
+/* Transition douce entre les pages (navigateurs récents) */
+
+::view-transition-old(root){animation:ss-fade-out .35s ease both}
+::view-transition-new(root){animation:ss-fade-in .55s ease both}
+@keyframes ss-fade-out{to{opacity:0}}@keyframes ss-fade-in{from{opacity:0}}
+
+/* Paillettes et barre de progression */
+#paillettes{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#ss-progress{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--brand-secondary),var(--brand-primary));transform:scaleX(0);transform-origin:0 50%;z-index:1000;pointer-events:none}
+
+/* Barre de navigation : voile léger quand on a défilé */
+.navigation{transition:box-shadow .5s ease,background-color .5s ease}
+body.ss-scrolled .navigation{box-shadow:0 1px 0 var(--brand--tertiary),0 10px 30px rgba(143,125,107,.08)}
+
+/* Apparition progressive des contenus au défilement */
+.ss-rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity 1s cubic-bezier(.22,.61,.36,1),transform 1s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.ss-rv.ss-in{opacity:1;transform:none;will-change:auto}
+
+/* Le souffle : l'emblème du hero respire doucement */
+.hero-img-container{animation:ss-breathe 8s ease-in-out infinite}
+@keyframes ss-breathe{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-10px,0) scale(1.012)}}
+
+/* Micro-interactions */
+.specialist-link-wrapper{transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.specialist-item:hover .specialist-link-wrapper{transform:translate3d(8px,0,0)}
+.footer-small-link{transition:color .3s,transform .3s}.footer-small-link:hover{transform:translate3d(3px,0,0)}
+.big-img,.small-img,.procedure-image{overflow:hidden}
+.big-img img,.small-img img,.procedure-image img{transition:transform 1.6s cubic-bezier(.22,.61,.36,1)}
+.big-img:hover img,.small-img:hover img,.procedure-image:hover img{transform:scale(1.035)}
+
+/* Sections ajoutées : avis, zone, FAQ */
+.review-card{transition:transform .6s cubic-bezier(.22,.61,.36,1),box-shadow .6s;position:relative}
+.review-card::before{content:"\201C";position:absolute;top:6px;left:22px;font-size:70px;line-height:1;color:var(--brand-primary);opacity:.35;font-family:Georgia,serif}
+.review-card blockquote{padding-top:14px}
+.review-card:hover{transform:translate3d(0,-5px,0);box-shadow:0 18px 40px rgba(143,125,107,.15)}
+.chips li{transition:background-color .35s,color .35s,transform .35s}
+.chips li:hover{background:var(--brand-primary);color:#fff;transform:translate3d(0,-2px,0)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--brand-primary);transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--brand-secondary)}
+.faq details[open] p{animation:ss-fade-in .6s ease both}
+
+@media (max-width:767px){.hero-img-container{animation:none}.ss-rv{transform:translate3d(0,16px,0)}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}#paillettes,#ss-progress{display:none}
+ .ss-rv{opacity:1;transform:none;transition:none}.hero-img-container{animation:none}
+ @view-transition{navigation:none}
+}

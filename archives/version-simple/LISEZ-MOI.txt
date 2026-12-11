@@ -1,0 +1,24 @@
+SOUFFLE DE L'AME - SITE STATIQUE (version simple)
+=====================================================
+Site identique à l'original Webflow (même design, mêmes images, mêmes animations),
+auto-hébergé pour GitHub Pages, avec SEO local, robots.txt, sitemap.xml et llms.txt.
+
+VOIR LE RENDU
+- Idéal : VS Code > extension "Live Server" > clic droit sur index.html > Open with Live Server.
+- Double-clic sur index.html fonctionne aussi (seule l'icône du menu mobile peut ne pas s'animer).
+
+AVANT DE PUBLIER
+1. Remplacer https://www.VOTRE-DOMAINE.fr par le vrai domaine dans tous les .html, sitemap.xml, robots.txt, llms.txt,
+   et mettre le domaine (sans https://) dans le fichier CNAME.
+2. Formulaires (rappel téléphone) : créer un compte gratuit sur formspree.io, puis remplacer VOTRE_ID_FORMSPREE
+   dans toutes les pages (Ctrl+Maj+H dans VS Code). Activer le captcha dans Formspree.
+3. Remplacer au besoin assets/img/og.jpg (image de partage réseaux sociaux, 1200x630).
+4. N'ajouter que de VRAIS avis clients dans la section "Avis" de index.html.
+
+STRUCTURE
+- index.html + 14 pages de services/prix + zone-accueil.html + mentions-legales.html + 404.html
+- robots.txt, sitemap.xml, llms.txt : à la racine
+- assets/ : css, js, images (WebP optimisées), polices (hébergées localement)
+
+MODIFIER LE CONTENU
+Modifier le texte dans les .html, puis git add . / git commit -m "..." / git push.

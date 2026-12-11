@@ -1,0 +1,37 @@
+# Configuration de Pages CMS (pagescms.org) : interface simple pour modifier les actualités
+media:
+  input: assets/actus
+  output: assets/actus
+content:
+  - name: actualites
+    label: Actualités
+    type: file
+    path: data/actualites.json
+    format: json
+    fields:
+      - name: actualites
+        label: Actualités (la première s'affiche en premier)
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+          - name: date
+            label: Date (facultatif, format AAAA-MM-JJ)
+            type: string
+          - name: texte
+            label: Description
+            type: text
+          - name: image
+            label: Photo
+            type: image
+          - name: alt
+            label: Description de la photo (accessibilité)
+            type: string
+          - name: lien
+            label: Lien (facultatif, ex. massage-lomi-lomi.html ou https://...)
+            type: string
+          - name: lien_texte
+            label: Texte du lien (facultatif)
+            type: string

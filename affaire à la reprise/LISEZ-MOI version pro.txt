@@ -1,0 +1,31 @@
+SOUFFLE DE L'AME - VERSION PRO
+==============================
+Même design que le site d'origine (palette, polices, mise en page), avec référencement local complet,
+effets fluides (apparition au défilement, paillettes, barre de progression) et parcours de réservation renforcé.
+
+VOIR LE RENDU
+- VS Code > extension "Live Server" > clic droit sur index.html > Open with Live Server.
+
+AJOUTS PAR RAPPORT A LA VERSION AMELIOREE
+- Bandeau de confiance sous le hero, section "Votre venue, pas à pas", section "Nous trouver" (itinéraire, appel, WhatsApp, e-mail).
+- 3 guides + page guides.html (massage Lomi Lomi, taromancie / lectures, soins énergétiques) : du vrai contenu pour Google.
+- Barre "Appeler / Prendre rendez-vous" collée en bas sur mobile.
+- Images responsives (srcset), image du hero chargée en priorité, liens externes sécurisés, manifest.
+- Vrai lien WhatsApp (wa.me) et lien téléphone séparé dans le pied de page.
+
+A VALIDER PAR ANGIE
+- Textes des guides, de "Votre venue" et du bandeau de confiance (écrits à partir des infos du site et des CGV).
+- Que le numéro 06 24 31 51 87 est bien sur WhatsApp.
+
+AVANT DE PUBLIER
+1. Remplacer https://www.VOTRE-DOMAINE.fr par le vrai domaine (tous les .html, sitemap.xml, robots.txt, llms.txt) et mettre le domaine dans CNAME.
+2. (Plus de formulaire : le contact se fait par téléphone, WhatsApp, e-mail et Cal.com, donc rien à configurer.)
+3. N'ajouter que de VRAIS avis clients dans la section "Avis" de index.html.
+4. Modifier le contenu : éditer les .html, puis git add . / git commit -m "..." / git push.
+
+ACTUALITES (carrousel en haut de l'accueil)
+- Elles se modifient dans le fichier data/actualites.json : titre, date (facultative), description, photo, légende de la photo, lien.
+- Photos : les déposer dans assets/actus/ (largeur conseillée 900 à 1200 px, format .webp ou .jpg, moins de 300 Ko).
+- Pour modifier sans toucher au code : Pages CMS (pagescms.org), connexion avec GitHub ; le fichier .pages.yml est déjà prêt.
+- Sinon : sur github.com, ouvrir data/actualites.json, cliquer sur le crayon, modifier, puis "Commit changes".
+- Les 4 actualités fournies reprennent des informations déjà présentes sur le site : à remplacer par les vraies nouvelles.

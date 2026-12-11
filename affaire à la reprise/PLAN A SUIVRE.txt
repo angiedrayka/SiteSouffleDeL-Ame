@@ -1,0 +1,153 @@
+SOUFFLE DE L'AME - PLAN A SUIVRE A LA REPRISE
+=============================================
+Dernière mise à jour : 01/12/2026
+
+ETAT ACTUEL
+-----------
+- Les trois sites sont générés et prêts à être montrés (même design que l'original Webflow) :
+    version-simple\        (site d'origine + SEO complet, sans animation)
+    version-amelioree\     (+ paillettes, apparitions au défilement, barre de progression)
+    version-pro\           (+ guides, "Votre venue", accès, barre mobile, images responsives)
+    version-chaude\        (CRÉATION ORIGINALE : design recréé de zéro, tous les contenus d'Angie + guides, avis,
+                            zone d'accueil, FAQ, barre mobile, paillettes en arrière-plan. Sert de comparatif
+                            face au site Webflow d'Angie. Les 3 autres versions gardent le design Webflow.)
+  Chaque dossier a un LISEZ-MOI.txt. La version pro contient des textes à faire valider par Angie.
+  Rendu : VS Code > Live Server sur index.html.
+- original\  = copie du site Webflow (sauvegarde, ne pas publier)
+- _assets\   = images d'origine en PNG lourd (sauvegarde, ne pas publier)
+- Rien n'est encore en ligne, rien n'est encore branché (domaine, formulaire).
+
+
+ETAPE 0 - MONTRER LE RENDU A ANGIE (maintenant)
+-----------------------------------------------
+1. Ouvrir le dossier version-simple, double-clic sur index.html (s'ouvre dans le navigateur).
+2. Pareil pour version-amelioree\index.html.
+3. Ou, dans VS Code : extension "Live Server", clic droit sur index.html > "Open with Live Server".
+4. Pour lui envoyer : zipper chaque dossier et lui envoyer, ou lui montrer en partage d'écran.
+   (Les paillettes ne marchent que dans la version améliorée.)
+5. Noter ses retours : textes à changer, version choisie, prix, photos, etc.
+
+
+ETAPE 1 - CHOISIR ET AJUSTER
+----------------------------
+1. Angie choisit : simple ou améliorée.
+2. Ajuster avec Claude : textes, couleurs, photos, mots-clés, villes à retirer ou ajouter.
+3. Récupérer de VRAIS avis clients (avec l'accord des personnes) et les ajouter dans la section
+   "avis" de index.html. Ne pas inventer d'avis (illégal en France + risque Google).
+   L'avis de Jordan P. est déjà en place : à relire / valider.
+4. Vérifier la page mentions-legales.html (adresse du siège : 19 rue de l'Isérable, 42100 Saint-Étienne ?).
+5. Décider si la page "Problématique spécifique" doit rester visible.
+
+
+ETAPE 2 - NOM DE DOMAINE (OVH)
+------------------------------
+1. Acheter le domaine chez OVH (ex : souffledelame.fr). Prendre .fr, bon pour le SEO local.
+2. Ne pas encore toucher aux DNS (voir étape 4).
+
+
+ETAPE 3 - REMPLACER LE DOMAINE PLACEHOLDER DANS LE SITE
+-------------------------------------------------------
+Le site contient partout : https://www.VOTRE-DOMAINE.fr
+1. Le remplacer par le vrai domaine dans TOUS les fichiers du dossier choisi :
+   .html, sitemap.xml, robots.txt, llms.txt.
+   (Ou demander à Claude de le faire, c'est une ligne.)
+2. Modifier le fichier CNAME : y mettre uniquement le domaine, sans https://
+   Exemple :  www.souffledelame.fr
+
+ETAPE 4 - FORMULAIRE DE CONTACT
+-------------------------------
+Supprimé dans la version pro : le contact se fait par téléphone, WhatsApp, e-mail et Cal.com.
+Rien à configurer. (Si on veut un formulaire plus tard : formspree.io.)
+
+ETAPE 5 - PUBLIER SUR GITHUB PAGES
+----------------------------------
+1. Créer un dépôt GitHub (ex : souffle-de-lame), public.
+2. Mettre dans le dépôt UNIQUEMENT le contenu du dossier choisi
+   (version-simple OU version-amelioree), pas original\ ni _assets\.
+   Les fichiers doivent être à la RACINE du dépôt (index.html visible sans sous-dossier).
+3. Commandes (dans le dossier du site) :
+       git init
+       git add .
+       git commit -m "Premier site"
+       git branch -M main
+       git remote add origin https://github.com/TON-COMPTE/souffle-de-lame.git
+       git push -u origin main
+4. Sur GitHub : Settings > Pages > Source : "Deploy from a branch" > main / (root) > Save.
+5. Attendre 1 à 2 minutes : le site répond sur https://TON-COMPTE.github.io/souffle-de-lame/
+6. Donner l'accès à Angie : Settings > Collaborators > ajouter son compte GitHub.
+
+
+ETAPE 6 - BRANCHER LE DOMAINE OVH A GITHUB PAGES
+------------------------------------------------
+Dans OVH > Domaines > Zone DNS, créer :
+1. Quatre enregistrements A pour le domaine nu (souffledelame.fr), vers :
+       185.199.108.153
+       185.199.109.153
+       185.199.110.153
+       185.199.111.153
+2. Un enregistrement CNAME : "www"  ->  TON-COMPTE.github.io.   (point final)
+3. Supprimer les anciens enregistrements A / AAAA / CNAME par défaut d'OVH qui gênent.
+4. Dans GitHub : Settings > Pages > Custom domain : saisir www.souffledelame.fr > Save.
+5. Attendre la validation DNS (de quelques minutes à 24 h), puis cocher "Enforce HTTPS".
+
+
+ETAPE 7 - GOOGLE SEARCH CONSOLE
+-------------------------------
+1. Aller sur search.google.com/search-console, "Ajouter une propriété" > Domaine.
+2. Google donne un enregistrement TXT : l'ajouter dans la zone DNS OVH.
+3. Vérifier la propriété.
+4. Menu "Sitemaps" : saisir  sitemap.xml  > Envoyer.
+5. Menu "Inspection d'URL" : coller l'adresse de l'accueil > "Demander une indexation".
+   Refaire pour les pages de services.
+
+
+ETAPE 8 - BING WEBMASTER TOOLS
+------------------------------
+1. Aller sur bing.com/webmasters, se connecter.
+2. Le plus simple : "Importer depuis Google Search Console" (reprend le site et le sitemap).
+3. Sinon : ajouter le site, valider (TXT ou balise), puis envoyer sitemap.xml.
+4. Bing alimente aussi ChatGPT Search et d'autres assistants : ne pas sauter cette étape.
+
+
+ETAPE 9 - GOOGLE BUSINESS PROFILE (LE PLUS IMPORTANT EN LOCAL)
+--------------------------------------------------------------
+1. Créer la fiche sur business.google.com :
+   Nom : Souffle de l'Âme
+   Adresse : Château de Valbois, 6 allée de l'Orangerie, L'Étrat
+   Catégorie principale : centre de bien-être / massage (selon ce qui est proposé)
+   Site web : le domaine
+   Téléphone : 06 24 31 51 87
+2. Valider la fiche (courrier ou appel).
+3. Ajouter : prestations, tarifs, photos, horaires, zone de service (villes).
+4. Demander des avis aux personnes satisfaites (un lien direct d'avis existe dans la fiche).
+5. Faire pareil sur Bing Places (bingplaces.com), import depuis Google possible.
+
+
+ETAPE 10 - COHERENCE EN LIGNE (REFERENCEMENT LOCAL)
+---------------------------------------------------
+- Même nom, même adresse, même téléphone partout : site, Instagram, Google, annuaires.
+- Mettre le lien du site dans la bio Instagram.
+- S'inscrire dans quelques annuaires bien-être / locaux (Pages Jaunes, annuaires de thérapeutes, etc.).
+- Faire parler du site : partenaires, lieux du coin, Château de Valbois.
+
+
+ETAPE 11 - SUIVI (1 A 3 MOIS)
+-----------------------------
+- Search Console : regarder les requêtes sur lesquelles le site apparaît, ajuster les textes.
+- Ajouter du contenu régulier (ex : une page "Qu'est-ce que le Lomi Lomi ?",
+  "Comment se passe une lecture intuitive ?").
+- Mettre à jour sitemap.xml (date lastmod) si des pages sont ajoutées.
+- Délai normal avant de voir des résultats pour un site neuf : quelques semaines.
+
+
+MODIFIER LE SITE PLUS TARD (POUR ANGIE)
+---------------------------------------
+- Modifier le texte directement dans les fichiers .html (VS Code ou éditeur web de GitHub : touche "." sur le dépôt).
+- Puis commit + push : le site se met à jour tout seul en 1 à 2 minutes.
+- En cas de doute : demander à Jordan, ou à Claude.
+
+
+AVIS POUR LA SECURITE
+---------------------
+- Ne jamais mettre de mot de passe ni de clé dans le dépôt (il est public).
+- Activer la double authentification sur GitHub, OVH et Google.

@@ -1,0 +1,12 @@
+﻿# Fichiers à ne jamais envoyer sur GitHub
+Thumbs.db
+.DS_Store
+desktop.ini
+*.zip
+*.bak
+*.tmp
+sauvegardes/
+archives/
+original/
+_assets/
+.vscode/

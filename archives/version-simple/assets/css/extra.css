@@ -1,0 +1,18 @@
+
+/* Ajouts SEO : mêmes couleurs et polices que le site d'origine */
+.seo-head{text-align:center;max-width:760px;margin:0 auto 40px}.seo-head .grey{margin-top:12px}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:900px;margin:0 auto}
+.review-card{background:#fff;border:1px solid var(--brand--tertiary);padding:32px;margin:0}
+.review-card .stars{color:var(--brand-primary);letter-spacing:.2em;font-size:20px}
+.review-card blockquote{margin:16px 0 20px;font-size:17px;line-height:1.7;color:var(--grey-80)}
+.review-card figcaption{font-weight:500;color:var(--black)}.review-card figcaption span{font-weight:300;color:var(--grey-60)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 24px;justify-content:center}
+.chips li{border:1px solid var(--brand-primary);color:var(--brand-secondary);padding:6px 16px;font-size:15px;letter-spacing:.04em}
+.faq details{border-bottom:1px solid var(--brand--tertiary);padding:6px 0}.faq summary{cursor:pointer;font-size:18px;padding:14px 0;color:var(--black)}
+.faq details p{margin:0 0 16px;color:var(--grey-80);line-height:1.7}
+.about-local{margin-top:14px;font-size:15px;color:var(--grey-80)}
+#Zone .paragraph.small{text-align:center}#Zone a,.seo-footer a,.zone-text a,.about-local a{color:var(--brand-secondary)}
+.seo-footer{padding-top:36px;text-align:left;max-width:900px}.seo-footer p{color:var(--grey-60)}
+.zone-text .chips{justify-content:flex-start;margin-bottom:12px}.zone-text h4{margin-top:36px}
+.ss-hp{position:absolute!important;left:-9999px!important;height:0!important;width:0!important;opacity:0}
+.ss-consent{margin-top:10px;color:var(--grey-60)}.ss-consent a{color:var(--brand-secondary)}
