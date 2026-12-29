@@ -64,11 +64,11 @@ Si vous changez de compte GitHub ou d'ordinateur :
 ---------------------------------------------------------------------
 ETAPE 3 - REMPLACER LE NOM DE DOMAINE DANS LE SITE (A FAIRE AVANT L'ENVOI)
 ---------------------------------------------------------------------
-Le site contient un nom provisoire : https://www.VOTRE-DOMAINE.fr
+Le site contient un nom provisoire : https://souffledelame.fr
 Il est présent dans les pages .html, sitemap.xml, robots.txt, llms.txt,
 manifest, et le fichier CNAME.
 1. VS Code > Ctrl+Maj+H (remplacer dans les fichiers).
-2. Rechercher :  https://www.VOTRE-DOMAINE.fr
+2. Rechercher :  https://souffledelame.fr
    Remplacer par :  https://www.souffledelame.fr   (votre vrai domaine)
    Remplacer partout.
 3. Rechercher ensuite :  VOTRE-DOMAINE.fr  (le même sans https://)

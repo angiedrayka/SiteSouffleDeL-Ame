@@ -33,4 +33,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.VOTRE-DOMAINE.fr/sitemap.xml
+Sitemap: https://souffledelame.fr/sitemap.xml

@@ -18,7 +18,7 @@ A VALIDER PAR ANGIE
 - Que le numéro 06 24 31 51 87 est bien sur WhatsApp.
 
 AVANT DE PUBLIER
-1. Remplacer https://www.VOTRE-DOMAINE.fr par le vrai domaine (tous les .html, sitemap.xml, robots.txt, llms.txt) et mettre le domaine dans CNAME.
+1. Remplacer https://souffledelame.fr par le vrai domaine (tous les .html, sitemap.xml, robots.txt, llms.txt) et mettre le domaine dans CNAME.
 2. (Plus de formulaire : le contact se fait par téléphone, WhatsApp, e-mail et Cal.com, donc rien à configurer.)
 3. N'ajouter que de VRAIS avis clients dans la section "Avis" de index.html.
 4. Modifier le contenu : éditer les .html, puis git add . / git commit -m "..." / git push.

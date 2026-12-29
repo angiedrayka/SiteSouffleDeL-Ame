@@ -7,7 +7,7 @@ accès, FAQ, barre mobile, paillettes (en arrière-plan), référencement local,
 VOIR LE RENDU : VS Code > extension "Live Server" > clic droit sur index.html > Open with Live Server.
 
 AVANT DE PUBLIER
-1. Remplacer https://www.VOTRE-DOMAINE.fr par le vrai domaine (tous les .html, sitemap.xml, robots.txt, llms.txt) et mettre le domaine dans CNAME.
+1. Remplacer https://souffledelame.fr par le vrai domaine (tous les .html, sitemap.xml, robots.txt, llms.txt) et mettre le domaine dans CNAME.
 2. Remplacer VOTRE_ID_FORMSPREE (compte gratuit formspree.io) dans les pages ; activer le captcha chez Formspree.
 3. N'ajouter que de VRAIS avis clients (section Avis de index.html).
 4. Faire valider par Angie les textes des guides, de "Votre venue" et du bandeau de confiance.

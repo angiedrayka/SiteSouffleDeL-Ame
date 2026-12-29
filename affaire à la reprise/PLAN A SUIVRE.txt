@@ -47,7 +47,7 @@ ETAPE 2 - NOM DE DOMAINE (OVH)
 
 ETAPE 3 - REMPLACER LE DOMAINE PLACEHOLDER DANS LE SITE
 -------------------------------------------------------
-Le site contient partout : https://www.VOTRE-DOMAINE.fr
+Le site contient partout : https://souffledelame.fr
 1. Le remplacer par le vrai domaine dans TOUS les fichiers du dossier choisi :
    .html, sitemap.xml, robots.txt, llms.txt.
    (Ou demander à Claude de le faire, c'est une ligne.)

@@ -8,7 +8,7 @@ VOIR LE RENDU
 - Double-clic sur index.html fonctionne aussi (seule l'icône du menu mobile peut ne pas s'animer).
 
 AVANT DE PUBLIER
-1. Remplacer https://www.VOTRE-DOMAINE.fr par le vrai domaine dans tous les .html, sitemap.xml, robots.txt, llms.txt,
+1. Remplacer https://souffledelame.fr par le vrai domaine dans tous les .html, sitemap.xml, robots.txt, llms.txt,
    et mettre le domaine (sans https://) dans le fichier CNAME.
 2. Formulaires (rappel téléphone) : créer un compte gratuit sur formspree.io, puis remplacer VOTRE_ID_FORMSPREE
    dans toutes les pages (Ctrl+Maj+H dans VS Code). Activer le captcha dans Formspree.
